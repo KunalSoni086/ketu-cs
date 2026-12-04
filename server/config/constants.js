@@ -6,6 +6,7 @@ const CATEGORIES = [
   'Tea & Coffee',
   'Protein Shakes',
   'Matcha',
+  'Breakfast'
 ];
 
 module.exports = { CATEGORIES };

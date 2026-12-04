@@ -4,12 +4,20 @@ const connectDB = require('../config/db');
 const MenuItem = require('../models/MenuItem');
 
 const MENU = {
+  Breakfast: [
+    ['Chicken Boiled', 89],
+    ['Egg Boiled', 29],
+    ['French Toast', 79],
+    ['Egg Omelette', 59],
+  ],
+
   'Rice Bowls': [
     ['Egg Rice Bowl', 89],
     ['Chicken Egg Rice Bowl', 129],
     ['Paneer Rice Bowl', 99],
     ['Mushroom Rice Bowl', 109],
   ],
+
   Scrambles: [
     ['Egg & Spinach Scramble', 169],
     ['Egg, Spinach & Mushroom Scramble', 179],
@@ -19,6 +27,7 @@ const MENU = {
     ['Paneer & Spinach Scramble', 169],
     ['Mushroom & Spinach Scramble', 159],
   ],
+
   Wraps: [
     ['Egg Wrap', 119],
     ['Chicken Wrap', 129],
@@ -26,11 +35,13 @@ const MENU = {
     ['Veggie Wrap', 89],
     ['Mushroom & Corn Wrap', 89],
   ],
+
   'Healthy Eating': [
     ['Fruit Salad', 89],
     ['Peanut & Sprouts Salad', 79],
     ['Exotic Veggie & Sprouts', 89],
   ],
+
   'Tea & Coffee': [
     ['Green Tea', 39],
     ['Lemon Tea', 29],
@@ -40,19 +51,21 @@ const MENU = {
     ['Cappuccino', 99],
     ['Cafe Latte', 109],
   ],
+
   'Protein Shakes': [
     ['Banana Protein Shake', 69],
     ['Strawberry Protein Shake', 89],
     ['Peanut Protein Shake', 79],
     ['Oats Protein Shake', 89],
   ],
+
   Matcha: [
     ['Matcha Iced Latte', 99],
     ['Iced Matcha Protein', 139],
   ],
 };
 
-const EXPECTED_COUNT = 32;
+const EXPECTED_COUNT = 36;
 
 // Safe to run any number of times: items are matched by name and only inserted when missing.
 // Existing documents (and any price edits made later) are never overwritten.
