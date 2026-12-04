@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-cream font-sans text-ink antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-cream; }
+  button { @apply transition-all duration-150; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-cream-light shadow-soft ring-1 ring-velvet/5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-velvet text-cream-light hover:bg-velvet-deep active:scale-[0.98]; }
+  .btn-gold { @apply btn bg-gold text-velvet-deep hover:bg-gold-dark hover:text-cream-light active:scale-[0.98]; }
+  .btn-ghost { @apply btn border border-velvet/15 bg-transparent text-velvet hover:bg-velvet/5; }
+  .input { @apply w-full rounded-xl border border-velvet/15 bg-cream-light px-3.5 py-2.5 text-sm placeholder:text-ink/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40; }
+  .stepper-btn { @apply flex h-8 w-8 items-center justify-center rounded-lg border border-velvet/15 text-velvet hover:bg-velvet hover:text-cream-light disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-velvet; }
+}
+
+/* ---------- Printing: show only the receipt ---------- */
+@media print {
+  @page { margin: 6mm; }
+  html, body { background: #fff !important; }
+  #root, .no-print { display: none !important; }
+  .receipt-overlay {
+    position: static !important; display: block !important; background: none !important;
+    padding: 0 !important; overflow: visible !important; backdrop-filter: none !important;
+  }
+  .receipt-dialog {
+    box-shadow: none !important; max-height: none !important; overflow: visible !important;
+    width: auto !important; max-width: none !important; background: #fff !important; padding: 0 !important;
+    border-radius: 0 !important; animation: none !important;
+  }
+  .receipt-paper { width: 80mm !important; margin: 0 auto !important; box-shadow: none !important; }
+}
