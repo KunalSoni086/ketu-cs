@@ -5,13 +5,20 @@ const httpError = require('../utils/httpError');
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
+// const cookieOptions = () => ({
+//   httpOnly: true,
+//   secure: process.env.NODE_ENV === 'production',
+//   sameSite: 'lax',
+//   path: '/',
+// });
+
+
 const cookieOptions = () => ({
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  secure: true,
+  sameSite: 'none',
   path: '/',
 });
-
 const publicUser = (a) => ({ id: a._id, name: a.name, email: a.email, role: a.role });
 
 const login = asyncHandler(async (req, res) => {
