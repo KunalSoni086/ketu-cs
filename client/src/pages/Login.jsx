@@ -34,7 +34,8 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    // <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-[100dvh] lg:grid-cols-2 overflow-hidden">
       <div className="hidden flex-col justify-between bg-velvet-deep p-12 text-cream lg:flex">
         <div className="font-display text-3xl font-semibold tracking-wide text-gold">KETU CAFE</div>
         <div>
