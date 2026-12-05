@@ -4,6 +4,8 @@ import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { getErrorMessage } from '../services/api.js';
 
+import logo from '../assets/dark-logo.png';
+
 export default function Login() {
   const { user, loading, login } = useAuth();
   const navigate = useNavigate();
@@ -37,7 +39,14 @@ export default function Login() {
     // <div className="grid min-h-screen lg:grid-cols-2">
     <div className="grid min-h-[100dvh] lg:grid-cols-2 overflow-hidden">
       <div className="hidden flex-col justify-between bg-velvet-deep p-12 text-cream lg:flex">
-        <div className="font-display text-3xl font-semibold tracking-wide text-gold">KETU CAFE</div>
+        {/* <div className="font-display text-3xl font-semibold tracking-wide text-gold">KETU CAFE</div> */}
+        <div>
+          <img
+            src={logo}
+            alt="KETU CAFE"
+            className="h-16 w-auto object-contain"
+          />
+        </div>
         <div>
           <p className="max-w-md font-display text-4xl font-medium leading-tight">Every order, billed and recorded in a few taps.</p>
           <p className="mt-4 max-w-sm text-sm text-cream/70">Pick items, confirm the bill, print the receipt.</p>
@@ -47,7 +56,14 @@ export default function Login() {
 
       <div className="flex items-center justify-center p-6">
         <form onSubmit={handleSubmit} className="card w-full max-w-md animate-slideUp p-8" noValidate>
-          <div className="mb-6 font-display text-2xl font-semibold text-velvet lg:hidden">KETU CAFE</div>
+          {/* <div className="mb-6 font-display text-2xl font-semibold text-velvet lg:hidden">KETU CAFE</div> */}
+          <div className="mb-6 flex justify-center lg:hidden">
+            <img
+              src={logo}
+              alt="KETU CAFE"
+              className="h-14 w-auto object-contain"
+            />
+          </div>
           <h1 className="font-display text-3xl font-semibold text-velvet">Sign in</h1>
           <p className="mt-1 text-sm text-ink/60">Use your admin account to open the billing desk.</p>
 
