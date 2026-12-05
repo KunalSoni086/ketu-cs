@@ -1,12 +1,12 @@
 const CATEGORIES = [
+  'Breakfast',
+  'Healthy Eating',
+  'Tea & Coffee',
   'Rice Bowls',
   'Scrambles',
   'Wraps',
-  'Healthy Eating',
-  'Tea & Coffee',
   'Protein Shakes',
   'Matcha',
-  'Breakfast'
 ];
 
 module.exports = { CATEGORIES };
