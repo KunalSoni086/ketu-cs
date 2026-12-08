@@ -63,9 +63,19 @@ const MENU = {
     ['Matcha Iced Latte', 99],
     ['Iced Matcha Protein', 139],
   ],
+  Juice: [
+    ['Red Bull', 125],
+  ],
+  Coins: [
+    ['Hundred', 100],
+    ['Fifty', 50],
+    ['Ten', 10],
+    ['Two', 2],
+    ['One', 1],
+  ],
 };
 
-const EXPECTED_COUNT = 36;
+const EXPECTED_COUNT = 42;
 
 // Safe to run any number of times: items are matched by name and only inserted when missing.
 // Existing documents (and any price edits made later) are never overwritten.

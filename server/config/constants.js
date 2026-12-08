@@ -1,5 +1,7 @@
 const CATEGORIES = [
   'Breakfast',
+  'Coins',
+  'Juice',
   'Healthy Eating',
   'Tea & Coffee',
   'Rice Bowls',
