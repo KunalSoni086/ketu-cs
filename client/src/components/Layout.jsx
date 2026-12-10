@@ -9,6 +9,7 @@ const titles = {
   '/history': 'Billing History',
   '/inventory': 'Inventory',
   '/inventory/dashboard': 'Inventory Dashboard',
+  '/pending': 'Pending',
 };
 
 export default function Layout() {

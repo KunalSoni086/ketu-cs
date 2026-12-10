@@ -7,6 +7,7 @@ import MenuBilling from './pages/MenuBilling.jsx';
 import BillingHistory from './pages/BillingHistory.jsx';
 import Inventory from './pages/Inventory.jsx';
 import InventoryDashboard from './pages/InventoryDashboard.jsx';
+import Pending from './pages/Pending.jsx'
 
 export default function App() {
   return (
@@ -19,6 +20,8 @@ export default function App() {
           <Route path="/history" element={<BillingHistory />} />
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/inventory/dashboard" element={<InventoryDashboard />} />
+
+          <Route path="/pending" element={<Pending />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/billing" replace />} />

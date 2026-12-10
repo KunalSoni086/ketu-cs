@@ -61,4 +61,11 @@ export const dashboardApi = {
   stats: () => api.get('/dashboard/stats').then((r) => r.data),
 };
 
+
+export const pendingApi = {
+  create: (payload) => api.post('/pending', payload).then((r) => r.data),
+  update: (id, payload) => api.put(`/pending/${id}`, payload).then((r) => r.data),
+  list: (params) => api.get('/pending', { params }).then((r) => r.data),
+};
+
 export default api;

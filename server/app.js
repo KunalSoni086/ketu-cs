@@ -32,6 +32,8 @@ app.use('/api/bills', require('./routes/billRoutes'));
 app.use('/api/dashboard', require('./routes/dashboardRoutes'));
 app.use('/api/inventory', require('./routes/inventoryRoutes'));
 
+app.use('/api/pending', require('./routes/pendingRoutes'));
+
 app.use(notFound);
 app.use(errorHandler);
 
