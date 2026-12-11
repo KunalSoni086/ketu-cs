@@ -10,6 +10,7 @@ const titles = {
   '/inventory': 'Inventory',
   '/inventory/dashboard': 'Inventory Dashboard',
   '/pending': 'Pending',
+  '/expenses': 'Daily Expenses',
 };
 
 export default function Layout() {

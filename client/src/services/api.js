@@ -68,4 +68,13 @@ export const pendingApi = {
   list: (params) => api.get('/pending', { params }).then((r) => r.data),
 };
 
+
+export const expenseApi = {
+  create: (formData) => api.post('/expenses', formData, { timeout: 30000 }).then((r) => r.data),
+  update: (id, formData) => api.put(`/expenses/${id}`, formData, { timeout: 30000 }).then((r) => r.data),
+  remove: (id) => api.delete(`/expenses/${id}`).then((r) => r.data),
+  list: (params) => api.get('/expenses', { params }).then((r) => r.data),
+  receiptUrl: (id) => `${api.defaults.baseURL}/expenses/${id}/receipt`,
+};
+
 export default api;
