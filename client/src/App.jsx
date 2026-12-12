@@ -9,6 +9,7 @@ import Inventory from './pages/Inventory.jsx';
 import InventoryDashboard from './pages/InventoryDashboard.jsx';
 import Pending from './pages/Pending.jsx'
 import Expenses from './pages/Expenses.jsx';
+import PackageCustomers from './pages/PackageCustomers.jsx';
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/pending" element={<Pending />} />
 
           <Route path="/expenses" element={<Expenses />} />
+          <Route path="/packages" element={<PackageCustomers />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/billing" replace />} />

@@ -36,6 +36,8 @@ app.use('/api/pending', require('./routes/pendingRoutes'));
 
 app.use('/api/expenses', require('./routes/expenseRoutes'));
 
+app.use('/api/packages', require('./routes/packageRoutes'));
+
 app.use(notFound);
 app.use(errorHandler);
 

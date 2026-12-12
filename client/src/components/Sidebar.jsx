@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { BarChart3, Boxes, History, LayoutDashboard, LogOut, Receipt, X, Clock, Wallet } from 'lucide-react';
+import { BarChart3, Boxes, History, LayoutDashboard, LogOut, Receipt, X, Clock, Wallet, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
@@ -9,8 +9,9 @@ const links = [
   { to: '/history', label: 'Billing History', icon: History },
   { to: '/inventory', label: 'Inventory', icon: Boxes },
   { to: '/inventory/dashboard', label: 'Inventory Dashboard', icon: BarChart3 },
-  { to: '/pending', label: 'Pending', icon: Clock },
+  { to: '/pending', label: 'Pending Payments', icon: Clock },
   { to: '/expenses', label: 'Daily Expenses', icon: Wallet },
+  { to: '/packages', label: 'Package Customers', icon: Users },
 ];
 
 export default function Sidebar({ open, onClose }) {

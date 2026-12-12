@@ -77,4 +77,10 @@ export const expenseApi = {
   receiptUrl: (id) => `${api.defaults.baseURL}/expenses/${id}/receipt`,
 };
 
+export const packageApi = {
+  create: (payload) => api.post('/packages', payload).then((r) => r.data),
+  update: (id, payload) => api.put(`/packages/${id}`, payload).then((r) => r.data),
+  list: (params) => api.get('/packages', { params }).then((r) => r.data),
+};
+
 export default api;
