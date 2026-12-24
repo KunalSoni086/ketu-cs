@@ -12,6 +12,7 @@ const titles = {
   '/pending': 'Pending Payments',
   '/expenses': 'Daily Expenses',
   '/packages': 'Package Customers',
+  '/payouts': 'Payouts',
 };
 
 export default function Layout() {

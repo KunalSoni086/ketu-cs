@@ -3,6 +3,8 @@ const Admin = require('../models/Admin');
 const asyncHandler = require('../utils/asyncHandler');
 const httpError = require('../utils/httpError');
 
+const { canAccessPayouts } = require('../utils/payoutAccess');
+
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 // const cookieOptions = () => ({
@@ -19,7 +21,14 @@ const cookieOptions = () => ({
   sameSite: 'none',
   path: '/',
 });
-const publicUser = (a) => ({ id: a._id, name: a.name, email: a.email, role: a.role });
+// const publicUser = (a) => ({ id: a._id, name: a.name, email: a.email, role: a.role });
+const publicUser = (a) => ({
+  id: a._id,
+  name: a.name,
+  email: a.email,
+  role: a.role,
+  canViewPayouts: canAccessPayouts(a),
+});
 
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body || {};

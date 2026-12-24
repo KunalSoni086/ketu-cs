@@ -83,4 +83,16 @@ export const packageApi = {
   list: (params) => api.get('/packages', { params }).then((r) => r.data),
 };
 
+
+
+export const payoutApi = {
+  create: (payload) => api.post('/payouts', payload).then((r) => r.data),
+  update: (id, payload) => api.put(`/payouts/${id}`, payload).then((r) => r.data),
+  remove: (id) => api.delete(`/payouts/${id}`).then((r) => r.data),
+  list: (params) => api.get('/payouts', { params }).then((r) => r.data),
+};
+
+
+
+
 export default api;

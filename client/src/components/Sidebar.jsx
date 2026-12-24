@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { BarChart3, Boxes, History, LayoutDashboard, LogOut, Receipt, X, Clock, Wallet, Users } from 'lucide-react';
+import { BarChart3, Boxes, History, LayoutDashboard, LogOut, Receipt, X, Clock, Wallet, Users, Banknote } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
@@ -7,11 +7,12 @@ const links = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/billing', label: 'Menu / Billing', icon: Receipt },
   { to: '/history', label: 'Billing History', icon: History },
-  { to: '/inventory', label: 'Inventory', icon: Boxes },
-  { to: '/inventory/dashboard', label: 'Inventory Dashboard', icon: BarChart3 },
-  { to: '/pending', label: 'Pending Payments', icon: Clock },
-  { to: '/expenses', label: 'Daily Expenses', icon: Wallet },
+  { to: '/inventory', label: 'Inventory', icon: Boxes, requires: 'canViewPayouts'  },
+  { to: '/inventory/dashboard', label: 'Inventory Dashboard', icon: BarChart3, requires: 'canViewPayouts'  },
+  { to: '/pending', label: 'Pending Payments', icon: Clock, requires: 'canViewPayouts'  },
+  { to: '/expenses', label: 'Daily Expenses', icon: Wallet, requires: 'canViewPayouts'  },
   { to: '/packages', label: 'Package Customers', icon: Users },
+  { to: '/payouts', label: 'Payouts', icon: Banknote, requires: 'canViewPayouts' },
 ];
 
 export default function Sidebar({ open, onClose }) {
@@ -49,7 +50,8 @@ export default function Sidebar({ open, onClose }) {
         </div>
 
         <nav className="flex-1 space-y-1 px-3">
-          {links.map(({ to, label, icon: Icon }) => (
+          {/* {links.map(({ to, label, icon: Icon }) => ( */}
+          {links.filter((l) => !l.requires || user?.[l.requires]).map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}

@@ -11,6 +11,8 @@ import Pending from './pages/Pending.jsx'
 import Expenses from './pages/Expenses.jsx';
 import PackageCustomers from './pages/PackageCustomers.jsx';
 
+import Payouts from './pages/Payouts.jsx';
+
 export default function App() {
   return (
     <Routes>
@@ -27,6 +29,8 @@ export default function App() {
 
           <Route path="/expenses" element={<Expenses />} />
           <Route path="/packages" element={<PackageCustomers />} />
+
+          <Route path="/payouts" element={<Payouts />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/billing" replace />} />
