@@ -13,6 +13,7 @@ const titles = {
   '/expenses': 'Daily Expenses',
   '/packages': 'Package Customers',
   '/payouts': 'Payouts',
+  '/reports': 'Reports',
 };
 
 export default function Layout() {

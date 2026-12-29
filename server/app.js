@@ -40,6 +40,8 @@ app.use('/api/packages', require('./routes/packageRoutes'));
 
 app.use('/api/payouts', require('./routes/payoutRoutes'));
 
+app.use('/api/reports', require('./routes/reportRoutes'));
+
 app.use(notFound);
 app.use(errorHandler);
 

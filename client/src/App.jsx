@@ -13,6 +13,9 @@ import PackageCustomers from './pages/PackageCustomers.jsx';
 
 import Payouts from './pages/Payouts.jsx';
 
+import Reports from './pages/Reports.jsx';
+
+
 export default function App() {
   return (
     <Routes>
@@ -31,6 +34,8 @@ export default function App() {
           <Route path="/packages" element={<PackageCustomers />} />
 
           <Route path="/payouts" element={<Payouts />} />
+
+          <Route path="/reports" element={<Reports />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/billing" replace />} />

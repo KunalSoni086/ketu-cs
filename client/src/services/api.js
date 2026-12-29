@@ -94,5 +94,11 @@ export const payoutApi = {
 
 
 
+export const reportApi = {
+  items: (params) => api.get('/reports/items', { params }).then((r) => r.data),
+};
+
+
+
 
 export default api;
